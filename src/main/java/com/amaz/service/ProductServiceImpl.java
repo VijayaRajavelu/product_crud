@@ -40,11 +40,13 @@ public class ProductServiceImpl implements ProductService{
     @Override
     public String addProduct(ProductPojo productPojo) {
         ProductEntity entity = convertToEntity(productPojo);
-        if(productRepository.save(entity) !=null)
+        if(productRepository.save(entity) !=null) {
             return "product addeded successfully";
-        else
+        }
+        else{
             return "product not added";
-}
+        }
+    }
 
 
     @Override

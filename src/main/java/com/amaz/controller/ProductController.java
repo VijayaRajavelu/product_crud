@@ -4,7 +4,6 @@ import com.amaz.entity.ProductEntity;
 import com.amaz.pojo.ProductPojo;
 import com.amaz.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -42,9 +41,9 @@ public class ProductController {
 
 
     @PutMapping("/updateProduct/{id}")
-    public ResponseEntity<String> updateProduct(@PathVariable int id, @RequestBody ProductEntity productEntity) {
+    public String updateProduct(@PathVariable int id, @RequestBody ProductEntity productEntity) {
         productService.updateProductById(id, productEntity);
-        return ResponseEntity.ok("Product updated successfully");
+        return "Product updated successfully";
     }
 
 
